@@ -2,7 +2,7 @@ import { Command, TreasuryHoldingsChartZ } from "../utils/types";
 import { AttachmentBuilder, EmbedBuilder, MessageFlags } from "discord.js";
 import { ChartJSNodeCanvas } from "chartjs-node-canvas";
 import { registerFont } from "canvas";
-import { DAOS, TOKENS } from "@/utils/config";
+import { DAOS } from "@/utils/config";
 import { ENV } from "@/utils/env";
 import { getSuggestedEntryTimestamps, spaceOutEntries, timeAgo } from "@/utils/utils";
 
@@ -31,8 +31,7 @@ export const treasuryChart: Command = {
     const foundDaoName = DAOS.find(d => d.toLowerCase() === daoName);
     if (!interaction || !daoName || !foundDaoName) return;
 
-    //await interaction.deferReply({ flags: MessageFlags.Ephemeral });
-    await interaction.deferReply();
+    await interaction.deferReply({ flags: MessageFlags.Ephemeral });
 
     try {
       // Register custom fonts

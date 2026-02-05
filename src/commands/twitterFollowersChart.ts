@@ -1,8 +1,8 @@
-import { Command, TokenHoldersChartZ, TwitterFollowersChartZ } from "../utils/types";
+import { Command, TwitterFollowersChartZ } from "../utils/types";
 import { AttachmentBuilder, EmbedBuilder, MessageFlags } from "discord.js";
 import { ChartJSNodeCanvas } from "chartjs-node-canvas";
 import { registerFont } from "canvas";
-import { TOKENS, X_ACCOUNTS } from "@/utils/config";
+import { X_ACCOUNTS } from "@/utils/config";
 import { ENV } from "@/utils/env";
 import { getSuggestedEntryTimestamps, spaceOutEntries, timeAgo } from "@/utils/utils";
 
@@ -30,8 +30,7 @@ export const chart: Command = {
     const username = options.getString("username");
     if (!interaction || !username) return;
 
-    //await interaction.deferReply({ flags: MessageFlags.Ephemeral });
-    await interaction.deferReply();
+    await interaction.deferReply({ flags: MessageFlags.Ephemeral });
 
     try {
       // Register custom fonts

@@ -1,6 +1,6 @@
 import { EmbedBuilder, MessageFlags } from "discord.js";
-import { ChainId, Command, DaoResponseZ, TokenResponseZ, TreasuryHoldingsChartZ, TreasuryResponseZ } from "../utils/types";
-import { DAOS, MAP_TOKEN_KEY_TYPE, MAPPED_PROJECT_ENDPOINTS, MAPPED_TOKENS, TOKENS } from "@/utils/config";
+import { ChainId, Command, DaoResponseZ, TokenResponseZ, TreasuryResponseZ } from "../utils/types";
+import { DAOS, MAP_TOKEN_KEY_TYPE, MAPPED_PROJECT_ENDPOINTS, MAPPED_TOKENS } from "@/utils/config";
 import { ENV } from "@/utils/env";
 import { etherscanLink } from "@/utils/utils";
 

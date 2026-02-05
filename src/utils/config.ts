@@ -1,4 +1,3 @@
-import { Choice } from "./types";
 
 interface ConfigInterface {
   serverId: string;
@@ -38,16 +37,8 @@ export const MAPPED_TOKENS = {
 export const MAPPED_PROJECT_ENDPOINTS = {
   hydradao: "/project/hydradao",
   cryodao: "/project/cryodao",
-  erectusdao: "/project/yuge",
+  erectusdao: "/project/erectusdao",
   cryorat: "/project/cryorat"
 }
 
 export type MAP_TOKEN_KEY_TYPE = keyof typeof MAPPED_TOKENS;
-
-export const CONFIG: ConfigInterface[] = [
-  {
-    serverId: "123",
-    daoName: "",
-    tokenName: ""
-  }
-];

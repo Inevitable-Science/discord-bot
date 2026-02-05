@@ -30,8 +30,7 @@ export const chart: Command = {
     const tokenName = options.getString("token");
     if (!interaction || !tokenName) return;
 
-    //await interaction.deferReply({ flags: MessageFlags.Ephemeral });
-    await interaction.deferReply();
+    await interaction.deferReply({ flags: MessageFlags.Ephemeral });
 
     try {
       // Register custom fonts
