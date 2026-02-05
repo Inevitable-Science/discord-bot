@@ -2,9 +2,9 @@ import { Command, TwitterFollowersChartZ } from "../utils/types";
 import { AttachmentBuilder, EmbedBuilder, MessageFlags } from "discord.js";
 import { ChartJSNodeCanvas } from "chartjs-node-canvas";
 import { registerFont } from "canvas";
-import { X_ACCOUNTS } from "@/utils/config";
-import { ENV } from "@/utils/env";
-import { getSuggestedEntryTimestamps, spaceOutEntries, timeAgo } from "@/utils/utils";
+import { X_ACCOUNTS } from "../utils/config";
+import { ENV } from "../utils/env";
+import { getSuggestedEntryTimestamps, spaceOutEntries, timeAgo } from "../utils/utils";
 
 
 const mappedOptions = X_ACCOUNTS.map(acc => {
@@ -14,7 +14,7 @@ const mappedOptions = X_ACCOUNTS.map(acc => {
   }
 });
 
-export const chart: Command = {
+const twitterFollowersChart: Command = {
   name: "x_followers",
   description: "Display historical X (formerly Twitter) followers data for a selected account.",
   options: [
@@ -258,3 +258,5 @@ export const chart: Command = {
     }
   }
 };
+
+export default twitterFollowersChart;

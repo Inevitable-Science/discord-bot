@@ -2,9 +2,9 @@ import { Command, TokenHoldersChartZ } from "../utils/types";
 import { AttachmentBuilder, EmbedBuilder, MessageFlags } from "discord.js";
 import { ChartJSNodeCanvas } from "chartjs-node-canvas";
 import { registerFont } from "canvas";
-import { TOKENS } from "@/utils/config";
-import { ENV } from "@/utils/env";
-import { getSuggestedEntryTimestamps, spaceOutEntries, timeAgo } from "@/utils/utils";
+import { TOKENS } from "../utils/config";
+import { ENV } from "../utils/env";
+import { getSuggestedEntryTimestamps, spaceOutEntries, timeAgo } from "../utils/utils";
 
 
 const mappedOptions = TOKENS.map(tkn => {
@@ -14,7 +14,7 @@ const mappedOptions = TOKENS.map(tkn => {
   }
 });
 
-export const chart: Command = {
+const tokenHoldersChart: Command = {
   name: "token_holders",
   description: "Display historical token holder data for a selected token.",
   options: [
@@ -258,3 +258,5 @@ export const chart: Command = {
     }
   }
 };
+
+export default tokenHoldersChart;

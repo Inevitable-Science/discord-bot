@@ -14,25 +14,24 @@ __dirname = path.resolve();
 const token = ENV.TOKEN;
 const clientId = ENV.CLIENT_ID;
 
+const isDev = process.env.NODE_ENV !== 'production';
 const rest = new REST({ version: '9' }).setToken(token);
 
 // ---- Load Commands ----
 const commands: Command[] = [];
-const commandsPath = path.join(__dirname, './src/commands');
+const commandsPath = path.join(__dirname, isDev ? './src/commands' : './dist/src/commands');
 
-// Change to .js if you're running compiled code, .ts if running with ts-node
-const commandFiles = fs.readdirSync(commandsPath).filter(file => 
-  file.endsWith('.ts') // or .ts depending on your setup
+const commandFiles = fs.readdirSync(commandsPath).filter(file =>
+  file.endsWith(isDev ? '.ts' : '.js')
 );
 
 const fetchCommands = async () => {
   for (const file of commandFiles) {
     const filePath = path.join(commandsPath, file);
-  //  const commandModule = require(filePath);
     const commandModule = await import(filePath);
     
-    // Handle both default and named exports
-    const command = commandModule.default || Object.values(commandModule)[0];
+    // Require a default import
+    const command = commandModule.default
     commands.push(command);
     console.log(`Loaded command: ${command.name}`);
   }

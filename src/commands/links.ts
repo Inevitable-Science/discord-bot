@@ -1,8 +1,8 @@
 import { EmbedBuilder, MessageFlags } from "discord.js";
 import { ChainId, Command, DaoResponseZ, TokenResponseZ, TreasuryResponseZ } from "../utils/types";
-import { DAOS, MAP_TOKEN_KEY_TYPE, MAPPED_PROJECT_ENDPOINTS, MAPPED_TOKENS } from "@/utils/config";
-import { ENV } from "@/utils/env";
-import { etherscanLink } from "@/utils/utils";
+import { DAOS, MAP_TOKEN_KEY_TYPE, MAPPED_PROJECT_ENDPOINTS, MAPPED_TOKENS } from "../utils/config";
+import { ENV } from "../utils/env";
+import { etherscanLink } from "../utils/utils";
 
 
 const mappedOptions = DAOS.map(dao => {
@@ -12,7 +12,7 @@ const mappedOptions = DAOS.map(dao => {
   }
 });
 
-export const treasuryChart: Command = {
+const treasuryChart: Command = {
   name: "links",
   description: "Get verified links for each DAO.",
   options: [
@@ -122,3 +122,5 @@ export const treasuryChart: Command = {
     }
   }
 };
+
+export default treasuryChart;
