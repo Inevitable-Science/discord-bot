@@ -5,7 +5,6 @@ dotenv.config();
 const envSchema = z.object({
   TOKEN: z.string(),
   CLIENT_ID: z.string(),
-  MONGO_URI: z.string(),
   ANALYTICS_API_URL: z.string()
 });
 
