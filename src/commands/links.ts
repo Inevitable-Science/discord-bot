@@ -35,9 +35,9 @@ const treasuryChart: Command = {
       const projectEndpoint = MAPPED_PROJECT_ENDPOINTS[daoName as MAP_TOKEN_KEY_TYPE];
 
       const [daoResponse, treasuryResponse, tokenResponse] = await Promise.all([
-        await fetch(`${ENV.ANALYTICS_API_URL}/dao/${daoName}`),
-        await fetch(`${ENV.ANALYTICS_API_URL}/dao/treasury/${daoName}`),
-        await fetch(`${ENV.ANALYTICS_API_URL}/token/${tokenName}`)
+        await fetch(`${ENV.ANALYTICS_API_URL}/analytics/dao/${daoName}`),
+        await fetch(`${ENV.ANALYTICS_API_URL}/analytics/treasury/${daoName}`),
+        await fetch(`${ENV.ANALYTICS_API_URL}/analytics/token/${tokenName}`)
       ]); 
 
       if (!daoResponse.ok) throw new Error();
@@ -56,7 +56,7 @@ const treasuryChart: Command = {
       const socials = dao.socials;
 
       const website = socials.site?.match("^(?:https?:\/\/)?([^\/]+)")?.[1];
-      const linkedIn = socials.linked_in?.match("^(?:https?:\/\/)?(?:www\.)?(.+)")?.[1];
+      const linkedIn = socials.linkedIn?.match("^(?:https?:\/\/)?(?:www\.)?(.+)")?.[1];
 
       console.log(linkedIn);
       const fields = [
@@ -81,17 +81,17 @@ const treasuryChart: Command = {
         },
         linkedIn && {
           name: "LinkedIn",
-          value: `[${linkedIn}](${socials.linked_in})`,
+          value: `[${linkedIn}](${socials.linkedIn})`,
           inline: false,
         },
         token?.selectedToken.address && token?.selectedToken.name && {
           name: `${token?.selectedToken.name} Token Address`,
-          value: `[${dao.nativeToken.address}](${etherscanLink(token?.selectedToken.address, { type: "token", chainId: token?.selectedToken.chain_id as ChainId })})`,
+          value: `[${dao.nativeToken.address}](${etherscanLink(token?.selectedToken.address, { type: "token", chainId: token?.selectedToken.chainId as ChainId })})`,
           inline: false,
         },
         treasury?.treasury.address && {
           name: "Treasury Address",
-          value: `[${treasury?.treasury.ens_name || treasury?.treasury.address}](${etherscanLink(treasury?.treasury.address, { type: "address", chainId: treasury?.treasury.chain_id as ChainId })})`,
+          value: `[${treasury?.treasury.ensName || treasury?.treasury.address}](${etherscanLink(treasury?.treasury.address, { type: "address", chainId: treasury?.treasury.chainId as ChainId })})`,
           inline: false
         },
       ].filter(Boolean);

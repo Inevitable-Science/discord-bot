@@ -45,7 +45,7 @@ const tokenHoldersChart: Command = {
       }
 
       // Fetch data from localhost
-      const response = await fetch(`${ENV.ANALYTICS_API_URL}/token/chart/holders/${tokenName}`);
+      const response = await fetch(`${ENV.ANALYTICS_API_URL}/analytics/chart/token/holders/${tokenName}`);
       
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`);

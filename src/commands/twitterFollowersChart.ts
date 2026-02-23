@@ -45,7 +45,7 @@ const twitterFollowersChart: Command = {
       }
 
       // Fetch data from localhost
-      const response = await fetch(`${ENV.ANALYTICS_API_URL}/dao/followers/${username}`);
+      const response = await fetch(`${ENV.ANALYTICS_API_URL}/analytics/chart/followers/${username}`);
       
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`);
@@ -53,8 +53,8 @@ const twitterFollowersChart: Command = {
 
       const data = await response.json();
       const parsed = TwitterFollowersChartZ.parse(data);
-      const suggestedTimestamps = getSuggestedEntryTimestamps(parsed.historical_followers);
-      const mappedEntries = spaceOutEntries(parsed.historical_followers, suggestedTimestamps);
+      const suggestedTimestamps = getSuggestedEntryTimestamps(parsed.historicalFollowers);
+      const mappedEntries = spaceOutEntries(parsed.historicalFollowers, suggestedTimestamps);
 
       // Prepare chart data
       const labels = mappedEntries.map((point: [number, number]) => {

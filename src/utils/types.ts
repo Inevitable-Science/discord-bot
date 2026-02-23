@@ -40,13 +40,13 @@ export type TokenHoldersChart = z.infer<typeof TokenHoldersChartZ>;
 
 
 export const TreasuryHoldingsChartZ = z.object({
-  historical_treasury: z.array(
+  historicalTreasury: z.array(
     z.tuple([z.number(), z.number()])
   ),
-  historical_assets: z.array(
+  historicalAssets: z.array(
     z.tuple([z.number(), z.number()])
   ),
-  total_assets: z.array(
+  totalAssets: z.array(
     z.tuple([z.number(), z.number()])
   ),
 });
@@ -55,7 +55,7 @@ export type TreasuryHoldingsChart = z.infer<typeof TreasuryHoldingsChartZ>;
 
 
 export const TwitterFollowersChartZ = z.object({
-  historical_followers: z.array(
+  historicalFollowers: z.array(
     z.tuple([z.number(), z.number()])
   ),
 });
@@ -67,25 +67,25 @@ export const DaoResponseZ = z.object({
   name: z.string(),
   logo: z.string(),
   backdrop: z.string(),
-  date_created: z.string(),
+  dateCreated: z.string(),
   payments: z.number(),
-  eth_raised: z.string(),
+  ethRaised: z.string(),
   tags: z.string(),
   socials: z.object({
     site: z.string().nullable(),
-    linked_in: z.string().nullable(),
+    linkedIn: z.string().nullable(),
     x: z.string().nullable(),
     discord: z.string().nullable(),
   }),
   description: z.string(),
-  treasuryHoldings: z.string().nullable(),
+  treasuryHoldings: z.number().nullable(),
   assetsUnderManagement: z.number().nullable(),
   nativeToken: z.object({
     name: z.string().nullable(),
     address: z.string().nullable(),
-    mc_ticker: z.string().nullable(),
+    mcTicker: z.string().nullable(),
     totalSupply: z.number().nullable(),
-    totalHolders: z.string().nullable(),
+    totalHolders: z.number().nullable(),
     marketCap: z.number().nullable(),
   }),
 });
@@ -98,26 +98,26 @@ export const TreasuryResponseZ = z.object({
   tags: z.string(),
   socials: z.object({
     site: z.string().nullable(),
-    linked_in: z.string().nullable(),
+    linkedIn: z.string().nullable(),
     x: z.string().nullable(),
     discord: z.string().nullable(),
   }),
   treasury: z.object({
     address: z.string(),
-    ens_name: z.string(),
-    chain_id: z.number(),
+    ensName: z.string(),
+    chainId: z.number(),
   }),
   signers: z.object({
     required: z.number(),
     total: z.number(),
     signers: z.array(z.string()),
   }),
-  managed_accounts: z.array(
+  managedAccounts: z.array(
     z.object({
       address: z.string(),
       comment: z.string(),
       ens: z.string().nullable(),
-      chain_id: z.number(),
+      chainId: z.number(),
     })
   ),
   treasuryValue: z.number(),
@@ -154,7 +154,7 @@ export const TokenResponseZ = z.object({
   assetsUnderManagement: z.number().nullable(),
   selectedToken: z.object({
     address: z.string().nullable(),
-    chain_id: z.number().nullable(),
+    chainId: z.number().nullable(),
     logoUrl: z.string().nullable(),
     ticker: z.string().nullable(),
     name: z.string().nullable(),
@@ -170,8 +170,8 @@ export const TokenResponseZ = z.object({
     .array(
       z.object({
         address: z.string().nullable(),
-        token_amount: z.number().nullable(),
-        account_type: z.string().nullable(),
+        tokenAmount: z.number().nullable(),
+        accountType: z.string().nullable(),
       })
     )
     .nullable(),
@@ -180,8 +180,8 @@ export const TokenResponseZ = z.object({
       z.object({
         range: z.string().nullable(),
         accounts: z.string().nullable(),
-        amount_tokens_held: z.number().nullable(),
-        percent_tokens_held: z.number().nullable(),
+        amountTokensHeld: z.number().nullable(),
+        percentTokensHeld: z.number().nullable(),
       })
     )
     .nullable(),

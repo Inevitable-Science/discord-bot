@@ -22,7 +22,7 @@ const commands: Command[] = [];
 const commandsPath = path.join(__dirname, isDev ? './src/commands' : './dist/src/commands');
 
 const commandFiles = fs.readdirSync(commandsPath).filter(file =>
-  file.endsWith(isDev ? '.ts' : '.js')
+  file.endsWith('.ts') || file.endsWith('.js')
 );
 
 const fetchCommands = async () => {

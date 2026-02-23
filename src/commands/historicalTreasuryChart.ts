@@ -45,7 +45,7 @@ const treasuryChart: Command = {
       }
 
       // Fetch data from API
-      const response = await fetch(`${ENV.ANALYTICS_API_URL}/dao/treasury/historical/${daoName}`);
+      const response = await fetch(`${ENV.ANALYTICS_API_URL}/analytics/chart/treasury/${daoName}`);
       
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`);
@@ -56,9 +56,9 @@ const treasuryChart: Command = {
 
       // Use the longest dataset for suggested timestamps
       const longestDataset = [
-        parsed.historical_treasury,
-        parsed.historical_assets,
-        parsed.total_assets
+        parsed.historicalTreasury,
+        parsed.historicalAssets,
+        parsed.totalAssets
       ].reduce((longest, current) => 
         current.length > longest.length ? current : longest
       );
@@ -66,9 +66,9 @@ const treasuryChart: Command = {
       const suggestedTimestamps = getSuggestedEntryTimestamps(longestDataset);
       
       // Space out entries for all datasets
-      const treasuryEntries = spaceOutEntries(parsed.historical_treasury, suggestedTimestamps);
-      const assetsEntries = spaceOutEntries(parsed.historical_assets, suggestedTimestamps);
-      const totalAssetsEntries = spaceOutEntries(parsed.total_assets, suggestedTimestamps);
+      const treasuryEntries = spaceOutEntries(parsed.historicalTreasury, suggestedTimestamps);
+      const assetsEntries = spaceOutEntries(parsed.historicalAssets, suggestedTimestamps);
+      const totalAssetsEntries = spaceOutEntries(parsed.totalAssets, suggestedTimestamps);
       
       // Prepare chart data using total_assets for labels (should have all timestamps)
       const labels = totalAssetsEntries.map((point: [number, number]) => {
